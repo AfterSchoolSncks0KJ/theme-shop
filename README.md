@@ -1,4 +1,4 @@
-# Novinzo starter theme
+# Novinzo starter theme 
 
 The starter theme for [Novinzo](https://novinzo.com) storefronts: Liquid templates styled
 with Tailwind CSS, deployed to your store by GitHub Actions on every push to `main`.
