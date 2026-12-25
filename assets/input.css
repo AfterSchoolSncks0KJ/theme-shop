@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+@source "../**/*.liquid";
+/*
+ * The starter's own Liquid, for the pages this theme inherits from it (theme.json's
+ * extends): they render with this stylesheet too. The deploy action and the theme CLI
+ * write it here before building; a plain `npm run build` finds none.
+ */
+@source "../.novinzo/base";
+
+/*
+ * Self-hosted latin and latin-ext subsets (SIL Open Font License 1.1: OFL.txt),
+ * as served by Google Fonts. The theme uses upright weights 400-700 only; Inter
+ * keeps its full wght + opsz variable axes so large headings keep their display
+ * optical size. Browsers download a face only when the page uses a character in
+ * its unicode-range, so latin-ext costs nothing on latin-only pages and is not
+ * preloaded. Cyrillic, Greek and Vietnamese are not shipped and fall back to
+ * the system font. The latin Inter path matches the `asset_url` output the
+ * layout preloads, so the preload is reused rather than fetched twice.
+ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/theme/assets/inter-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/theme/assets/inter-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/theme/assets/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/theme/assets/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Design tokens: each `--color-*` generates its utilities (`--color-card` gives `bg-card`,
+ * `bg-card/70`, …), so the palette changes here, darkest to lightest.
+ */
+@theme {
+  --color-surface: #0b0b0b;
+  --color-canvas: #0b0b0b;
+  --color-panel: #121212;
+  --color-card: #141414;
+  --color-well: #181818;
+  --color-price: #ff49fc;
+  --font-sans: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: #fff;
+    font-family: var(--font-sans);
+  }
+}
+
+/*
+ * Stock of the product page's variants. The page is cached without stock state;
+ * the storefront script sets each variant chip's live `data-availability`, and
+ * these variants style what sits inside the chip by it (`hidden sold-out:block`).
+ * (`group-data-[availability=sold_out]:` can't be used — the build's candidate
+ * scanner splits class names at the `=`.)
+ */
+@custom-variant sold-out (&:where([data-availability="sold_out"] *));
+@custom-variant low-stock (&:where([data-availability="low_stock"] *));
+@custom-variant stock-unconfirmed (&:where([data-availability="unconfirmed"] *));
+
+/*
+ * Store-authored Markdown (`| markdown`: product descriptions, policies). Its tags carry no
+ * classes, so they are styled here; colour and size inherit from the container.
+ */
+.markdown-content {
+  overflow-wrap: anywhere;
+}
+.markdown-content > * + * {
+  margin-top: 0.75em;
+}
+.markdown-content :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.markdown-content h1 {
+  font-size: 1.375em;
+}
+.markdown-content h2 {
+  font-size: 1.25em;
+}
+.markdown-content h3 {
+  font-size: 1.125em;
+}
+.markdown-content :is(strong, th) {
+  font-weight: 600;
+}
+.markdown-content a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown-content ul {
+  list-style: disc;
+  padding-inline-start: 1.25em;
+}
+.markdown-content ol {
+  list-style: decimal;
+  padding-inline-start: 1.25em;
+}
+.markdown-content blockquote {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 0.75em;
+}
+.markdown-content :is(code, pre) {
+  font-family: var(--font-mono);
+}
+.markdown-content pre {
+  overflow-x: auto;
+}
+.markdown-content :is(th, td) {
+  padding: 0.25em 0.75em 0.25em 0;
+  text-align: start;
+}
+.markdown-content img {
+  max-width: 100%;
+  height: auto;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("/theme/assets/manrope.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200 800;
+}
+
+.aura {
+  --line: #282828;
+  --quiet: #96969d;
+  --accent: var(--color-price);
+  background: #0b0b0b;
+  overflow-wrap: anywhere;
+}
+.aura :focus-visible { outline: 2px solid white; outline-offset: 3px }
+.aura [id] { scroll-margin-top: 85px }
+.wrap { width: min(1368px, calc(100% - 48px)); margin-inline: auto }
+.skip { position: fixed; top: -100px; left: 10px; padding: 8px; background: black; z-index: 20 }
+.skip:focus { top: 10px }
+.topbar { position: sticky; inset-block-start: 0; z-index: 10; background: #0b0b0b }
+.top-inner, .brand, .controls, .top-inner nav, .btn, .metrics, .metrics strong, .socials, .powered {
+  display: flex; align-items: center;
+}
+.top-inner { min-height: 67px; justify-content: space-between; gap: 12px; padding-block: 12px }
+.brand { gap: 8px; font-size: 20px; font-weight: 700; line-height: 1.25; min-width: 0; width: fit-content }
+.brand img { flex: none; width: 32px; height: 32px; object-fit: cover; border-radius: 50% }
+.top-inner nav { gap: 4px }
+.controls { gap: 16px }
+.btn, .cart, .filter { border-radius: 6px; justify-content: center; cursor: pointer; transition: background .18s, filter .18s }
+.btn { min-height: 32px; padding: 5px 12px; gap: 8px; font-weight: 600; font-size: 12px; line-height: 1.35; border: 1px solid transparent }
+.primary { background: var(--accent); color: #fff; text-shadow: 0 1px 2px #63024b66 }
+.primary:hover { filter: brightness(.9) }
+.outline-btn, .filter { border: 1px solid var(--line) }
+.outline-btn:hover, .cart { background: #242424 }
+.cart { display: grid; place-items: center; position: relative; width: 40px; height: 36px }
+.cart:hover { background: #363636 }
+.cart-count { position: absolute; right: -6px; top: -5px; background: var(--accent); font-size: 11px; font-weight: 700; min-width: 16px; border-radius: 20px; line-height: 16px }
+.welcome {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 6px; margin-top: 16px;
+  min-height: 300px; padding: 32px 16px; display: grid; justify-items: center; align-content: center; gap: 20px;
+  text-align: center; background: black;
+}
+.welcome picture { position: absolute; inset: 0; z-index: -1 }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; object-fit: cover; opacity: .38 }
+.welcome h1 { font-size: clamp(40px,6vw,72px); font-weight: 600; line-height: 1.1; max-width: 100% }
+.welcome h1 span { display: block; font-size: clamp(28px,4vw,48px); margin-bottom: 10px }
+.welcome .btn { font-size: 14px; max-width: 100% }
+.metrics { justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 24px }
+.metrics > div {
+  padding: 16px 8px; width: 140px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 14px; line-height: 20px; text-align: center; color: #b6b6bd;
+}
+.metrics strong { gap: 15px; justify-content: center; color: white; font-size: 16px; font-weight: 500; margin-bottom: 8px }
+.metrics i { background: var(--accent); border-radius: 50%; display: grid; place-items: center; width: 32px; height: 32px; flex: none }
+#products { margin-top: 24px }
+#products h2, .guide h2 { font-size: clamp(32px,4.7vw,48px); line-height: 1.05; font-weight: 650; text-align: center }
+.filter { display: flex; margin: 22px auto 0; max-width: 100%; width: 200px; padding: 4px 11px; min-height: 32px; font-size: 14px; font-weight: 550; color-scheme: dark }
+.filter nz-categories-dropdown, .filter select { min-width: 0; width: 100%; max-width: 100%; cursor: pointer; text-overflow: ellipsis }
+.filter option { background: #151515 }
+.filter:focus-within { border-color: var(--accent) }
+.product-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px }
+.product-tile { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px; gap: 8px; transition: border-color .2s }
+.product-tile:hover { border-color: var(--accent) }
+.thumb { aspect-ratio: 16/9; overflow: hidden; border-radius: 6px; background: #120916 }
+.thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s }
+.product-tile:hover img { transform: scale(1.035) }
+.media-placeholder { width: 100%; height: 100%; background: #08050c; display: grid; place-items: center }
+.media-placeholder img { width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0 }
+.product-tile h3 { font-size: 20px; line-height: 28px; text-align: center; font-weight: 600; margin-bottom: 2px }
+.tile-price { font-size: 18px; color: #b3b3bd; line-height: 26px; margin-top: auto }
+.tile-price strong { color: #d3d3de; font-weight: 700 }
+.tile-price span { display: block; color: var(--accent); font-size: 14px }
+.purchase { min-height: 30px; font-weight: 550; font-size: 16px; padding: 3px 8px }
+#category-empty, #catalog-unavailable { margin-top: 24px }
+.guide { text-align: center; margin-top: 120px }
+.guide p { color: var(--quiet); font-size: 16px; margin-top: 8px; line-height: 1.5; white-space: pre-line }
+.guide h3 { font-size: 20px; font-weight: 600; line-height: 28px }
+#about p { max-width: 720px; margin-inline: auto }
+.guide ol { margin: 80px auto 0; max-width: 1264px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.guide li { position: relative; padding-inline: 8% }
+.guide li:not(:last-child)::before {
+  content: ""; position: absolute; top: 8px; left: 50%; width: 100%; height: 47px;
+  border-block: 1px solid #525252; border-bottom-color: #aaa;
+}
+.guide li span {
+  display: grid; position: relative; place-items: center; background: var(--accent);
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 38px; font-size: 20px; font-weight: 700;
+}
+#how + #faq { margin-top: 214px }
+.questions { text-align: left; max-width: 960px; margin: 80px auto; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 64px 80px }
+.questions > div { position: relative; padding-left: 48px }
+.questions > div::before {
+  content: "?"; position: absolute; top: 0; left: 0; display: grid; place-items: center;
+  font-weight: 800; border-radius: 50%; background: #383838; font-size: 18px; width: 32px; height: 32px;
+}
+.contact { border: 1px solid #383838; border-radius: 40px; width: fit-content; margin: auto; font-size: 14px; padding: 8px 32px; font-weight: 550 }
+.contact a, .foot-grid h3 { color: var(--accent) }
+.contact a:hover { text-decoration: underline }
+.site-footer { margin-top: 192px; font-size: 14px; padding-bottom: 24px }
+.foot-grid { display: grid; grid-template-columns: 1fr 188px 188px; gap: 48px; margin-bottom: 32px }
+.foot-grid h3 { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px }
+.foot-grid nav { display: flex; flex-direction: column; align-items: start; gap: 16px; color: var(--quiet) }
+.foot-grid nav a:hover { color: white }
+.socials { gap: 12px; margin-top: 36px; width: fit-content }
+.socials a { display: grid; place-items: center; border-radius: 50%; background: #292929; width: 28px; height: 28px }
+.inline-links svg { width: 14px; height: 14px }
+.floating { position: fixed; z-index: 5; right: 8px; bottom: 8px; flex-direction: column; gap: 8px }
+.floating a { width: 48px; height: 48px }
+.floating svg { width: 20px; height: 20px }
+.floating .discord, .discord:hover { background: #6269ff }
+.floating .telegram, .telegram:hover { background: #26a4df }
+.floating .tiktok, .tiktok:hover { background: #ff2d55 }
+.floating a:hover { filter: brightness(1.18) }
+.copyright { background: #121212; padding: 16px; text-align: center; border-radius: 8px; color: #c9c9d2 }
+.powered { justify-content: center; font-size: 12px; color: #96969d; gap: 6px; margin-top: 14px }
+.product-page { padding-top: 28px; max-width: 1180px; margin-inline: auto }
+.product-page > section { margin-block: 24px 60px; gap: 28px }
+.product-page h1 { font-size: clamp(28px,4vw,40px); font-weight: 700; line-height: 1.18 }
+.product-page .back { font-size: 14px; color: #ccc }
+.product-page .back:hover { color: var(--accent) }
+.product-page [data-product-actions], .product-page nz-image-carousel > div, .product-page .media-placeholder {
+  border-radius: 10px; border: 1px solid var(--line); background: #101010;
+}
+.product-page :is([data-variant-id],select,button[data-buy-now],button[data-add-to-cart]) { border-radius: 6px; border: 1px solid #383838 }
+.product-page [data-buy-now] { background: var(--accent); color: #fff; font-weight: 700 }
+.product-page [data-buy-now] img { filter: brightness(0) invert(1) }
+.product-page .markdown-content { color: #b5b5bd }
+.product-page .font-mono { font-family: inherit }
+@media (min-width: 1120px) and (max-width: 1500px) {
+  .aura:has(.floating) .wrap { width: calc(100% - 128px) }
+}
+@media (max-width: 1119px) {
+  .floating { display: none }
+}
+@media (max-width: 1079px) {
+  .product-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px }
+  .guide li { padding-inline: 5% }
+  .questions { column-gap: 36px }
+}
+@media (max-width: 799px) {
+  .wrap { width: calc(100% - 32px) }
+  .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .guide, #how + #faq, .site-footer { margin-top: 82px }
+  .guide ol, .questions { grid-template-columns: 1fr; gap: 32px; margin: 44px auto }
+  .guide li { text-align: left; padding-inline: 58px 0 }
+  .guide li span { position: absolute; left: 0; top: 0; width: 40px; height: 40px; font-size: 16px }
+  .guide li:not(:last-child)::before { left: 20px; width: 1px; height: calc(100% + 28px); background: #555 }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px 16px }
+  .foot-grid > div { grid-column: 1/-1 }
+  .inline-links { margin-top: 16px }
+  .inline-links a { width: 40px; height: 40px }
+  .controls { gap: 10px }
+  .account span { display: none }
+  .account { padding: 9px 10px }
+  .controls,.top-inner nav { flex: none }
+}
+@media (max-width: 549px) {
+  .top-inner { display: grid; grid-template-columns: 1fr auto; padding-block: 10px; gap: 8px }
+  .top-inner nav { grid-row: 2; grid-column: 1/-1; justify-content: center; gap: 8px }
+  .top-inner nav:not(:has(a)) { display: none }
+  .aura [id] { scroll-margin-top: 108px }
+  .brand { font-size: 18px }
+  .welcome { margin-top: 4px; min-height: 225px; padding-inline: 10px }
+  .cover { opacity: .36 }
+  .welcome h1 { font-size: clamp(30px,9vw,44px) }
+  .welcome h1 span { font-size: 25px }
+  .metrics { gap: 10px }
+  .metrics > div { width: min(46%,140px); padding: 12px 4px }
+  .metrics strong { gap: 8px }
+  .product-grid { grid-template-columns: minmax(0,1fr) }
+  .purchase,.filter { min-height: 40px }
+  .guide h3 { font-size: 18px }
+  .contact { border-radius: 14px; padding: 12px 16px }
+  .contact a { display: block }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura * { transition: none !important }
+  .product-tile:hover img { transform: none }
+}
