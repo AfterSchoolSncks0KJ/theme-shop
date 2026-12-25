@@ -1,0 +1,18 @@
+<a href="/products/{{ product.urlSlug }}" class="product-tile">
+  <div class="thumb">
+    {% if product.firstImageUrl %}
+      {{ product.firstImageUrl | image_tag: alt: product.name, class: 'size-full object-cover', widths: '320, 480, 640, 960, 1200', sizes: '(min-width: 1440px) 306px, (min-width: 1080px) 23vw, (min-width: 800px) 31vw, (min-width: 550px) 48vw, 100vw', lazy: hidden }}
+    {% else %}
+      {% render 'product-placeholder' %}
+    {% endif %}
+  </div>
+  <h3>{{ product.name }}</h3>
+  <div class="tile-price">
+    {% if product.lowestVariantPrice %}
+      Price: <strong>{{ product.lowestVariantPrice | money }}</strong>
+    {% else %}
+      <span>View options</span>
+    {% endif %}
+  </div>
+  <span class="btn primary purchase">Purchase</span>
+</a>

@@ -1,0 +1,109 @@
+{% layout 'default' %}
+
+{% plugin "categories.all" as categories %}
+{% assign selected_category_slug = categoryFilter.slug %}
+{% assign selected_category = null %}
+{% if selected_category_slug and categories %}
+  {% assign selected_category = categories | where: 'slug', selected_category_slug | first %}
+{% endif %}
+
+<section class="welcome" id="welcome">
+  {% if settings.banner %}
+    <img class="cover" src="{{ settings.banner }}" fetchpriority="high" alt="">
+  {% else %}
+    <picture>
+      <source media="(max-width: 800px)" srcset="{{ 'aura-small.svg' | asset_url }}">
+      <img class="cover" src="{{ 'aura-banner.svg' | asset_url }}" fetchpriority="high" alt="">
+    </picture>
+  {% endif %}
+  <h1>
+    {% if settings.hero_heading != blank %}<span>{{ settings.hero_heading }}</span>{% endif %}
+    {{ settings.hero_text | default: settings.brand_name | default: store.name }}
+  </h1>
+  <a class="btn primary" href="#products">{% render 'symbol', icon: 'box' %}{{ settings.browse_label | default: 'Browse products!' }}</a>
+</section>
+{% if settings.sold_count != blank or settings.avg_rating != blank or settings.show_customer_count %}
+  <div class="metrics" id="reviews">
+    {% if settings.sold_count != blank %}
+      <div><strong><i>{% render 'symbol', icon: 'cart' %}</i>{{ settings.sold_count }}</strong>Products sold</div>
+    {% endif %}
+    {% if settings.avg_rating != blank %}
+      <div><strong><i>{% render 'symbol', icon: 'star' %}</i>{{ settings.avg_rating }}</strong>Average rating</div>
+    {% endif %}
+    {% if settings.show_customer_count and store.customerCount > 0 %}
+      <div><strong><i>{% render 'symbol', icon: 'user' %}</i>{{ store.customerCount }}</strong>Customers</div>
+    {% endif %}
+  </div>
+{% endif %}
+<section id="products">
+  <h2>{{ settings.catalog_heading | default: 'Our Products' }}</h2>
+  {% if settings.show_category_filter and categories.size > 0 %}
+    <form method="get" action="/#products" class="filter">
+      <label class="sr-only" for="category">Category</label>
+      {% plugin_block "categories/category-dropdown@1", placeholder: "Select A Category", selected: selected_category_slug %}
+      <noscript><button type="submit" class="btn primary">Apply</button></noscript>
+    </form>
+  {% endif %}
+
+  {%- comment -%}
+    The catalog could not be read (a backend timeout or outage), so `products` is empty.
+    Say so instead of claiming the store has nothing for sale, laid out like the cart drawer's
+    "couldn't load" state. The empty href reloads the same URL, category filter included.
+  {%- endcomment -%}
+  {% if catalogUnavailable %}
+    <div
+      id="catalog-unavailable"
+      role="alert"
+      class="flex flex-col items-center gap-4 rounded-3xl bg-card/70 px-6 py-12 text-center"
+    >
+      <p class="text-sm font-medium text-white">We couldn't load the products.</p>
+      <a
+        href=""
+        class="flex items-center gap-2 rounded-2xl text-sm bg-black/30 text-white font-medium py-3 px-5 transition-colors hover:bg-white/10"
+      >
+        Reload page
+      </a>
+    </div>
+  {% else %}
+    {% assign visible_product_count = 0 %}
+    <ul
+      id="product-grid"
+      class="product-grid"
+    >
+      {% for product in products %}
+        {% assign product_hidden = false %}
+        {% if selected_category %}
+          {% unless selected_category.productIds contains product.id %}
+            {% assign product_hidden = true %}
+          {% endunless %}
+        {% endif %}
+        {% unless product_hidden %}
+          {% assign visible_product_count = visible_product_count | plus: 1 %}
+        {% endunless %}
+        <li
+          data-category-product="{{ product.id }}"
+          {% if product_hidden %}
+            hidden
+          {% endif %}
+        >
+          {% render 'product-card', product: product, hidden: product_hidden %}
+        </li>
+      {% endfor %}
+    </ul>
+    <p
+      id="category-empty"
+      {% if visible_product_count > 0 %}
+        hidden
+      {% endif %}
+      class="rounded-3xl bg-card/70 px-6 py-12 text-center text-sm text-white/50"
+    >
+      No products are available in
+      <span>
+        {%- if selected_category %}{{ selected_category.name }}{% else %}All{% endif -%}
+      </span>
+      yet.
+    </p>
+  {% endif %}
+</section>
+
+{% render 'guide' %}

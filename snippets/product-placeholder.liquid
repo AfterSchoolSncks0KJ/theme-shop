@@ -1,0 +1,8 @@
+<div class="media-placeholder">
+  {% assign fallback = settings.brand_logo | default: store.logoImageUrl %}
+  {% if fallback %}
+    <img src="{{ fallback | image_url: width: 480 }}" alt="">
+  {% else %}
+    <img src="{{ 'aura-product.svg' | asset_url }}" alt="">
+  {% endif %}
+</div>

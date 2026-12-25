@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" style="--color-price: {{ settings.accent_color }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% render 'seo-head' %}
+    <meta name="theme-color" content="#0b0b0b">
+    {% assign icon = settings.brand_logo | default: store.logoImageUrl %}
+    {% if icon %}
+      <link rel="icon" href="{{ icon | image_url: width: 64 }}">
+    {% else %}
+      <link rel="icon" type="image/svg+xml" href="{{ 'store-icon.svg' | asset_url }}">
+    {% endif %}
+    <link rel="preload" href="{{ 'manrope.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+    {{ content_for_head }}
+  </head>
+  <body class="aura antialiased">
+    <a class="skip" href="#main-content">Skip to content</a>
+    {% section 'header' %}
+    <main id="main-content" class="wrap">{{ content_for_layout }}</main>
+    {% section 'footer' %}
+    <nz-cart-drawer store-id="{{ store.id }}"></nz-cart-drawer>
+    {{ content_for_scripts }}
+  </body>
+</html>

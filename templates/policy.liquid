@@ -1,0 +1,17 @@
+{%- comment -%}
+  Store policy page, shared by Terms of Service, Privacy Policy and Refund Policy.
+  `policy.title` names which one; `policy.body` is the store's own text.
+
+  The body is Markdown written in the dashboard's policy editor. `markdown` renders it to
+  sanitized HTML, so store-authored text can never inject markup or scripts.
+{%- endcomment -%}
+{% layout 'default' %}
+
+<div class="mx-auto flex w-full max-w-2xl flex-1 flex-col py-10">
+  <article class="rounded-xl bg-card p-6 sm:p-8 shadow-sm">
+    <h1 class="text-xl font-semibold text-white">{{ policy.title }}</h1>
+    <div class="markdown-content mt-5 text-sm leading-relaxed text-white/75">
+      {{- policy.body | markdown -}}
+    </div>
+  </article>
+</div>

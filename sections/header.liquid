@@ -1,0 +1,23 @@
+<header class="topbar">
+  <div class="wrap top-inner">
+    {% render 'brand' %}
+    <nav aria-label="Main">
+      {% if store.termsOfService != blank %}<a class="btn outline-btn" href="/terms">Terms</a>{% endif %}
+      {% assign review_prefix = settings.reviews_url | slice: 0, 8 %}
+      {% if review_prefix == 'https://' %}
+        <a class="btn outline-btn" href="{{ settings.reviews_url }}" target="_blank" rel="noopener noreferrer">Reviews</a>
+      {% elsif settings.avg_rating != blank %}
+        <a class="btn outline-btn" href="/#reviews">Reviews</a>
+      {% endif %}
+    </nav>
+    <div class="controls">
+      <button type="button" class="cart" data-cart-open aria-label="Cart">
+        {% render 'symbol', icon: 'cart' %}
+        <nz-cart-counter class="cart-count"></nz-cart-counter>
+      </button>
+      <a href="/orders" class="btn primary account" aria-label="Customer Login">
+        {% render 'symbol', icon: 'user' %}<span>Customer Login</span>
+      </a>
+    </div>
+  </div>
+</header>

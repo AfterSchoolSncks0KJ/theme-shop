@@ -1,0 +1,39 @@
+{% if settings.about_text != blank %}
+  <section id="about" class="guide"><h2>About Us</h2><p>{{ settings.about_text }}</p></section>
+{% endif %}
+{% if settings.show_steps %}
+  <section class="guide" id="how">
+    <h2>How does it work?</h2>
+    <p>Shopping made simple in three easy steps!</p>
+    <ol>
+      <li><span>1</span><h3>{{ settings.step_title_1 }}</h3><p>{{ settings.step_text_1 }}</p></li>
+      <li><span>2</span><h3>{{ settings.step_title_2 }}</h3><p>{{ settings.step_text_2 }}</p></li>
+      <li><span>3</span><h3>{{ settings.step_title_3 }}</h3><p>{{ settings.step_text_3 }}</p></li>
+    </ol>
+  </section>
+{% endif %}
+{% if settings.show_faq %}
+  <section class="guide" id="faq">
+    <h2>Questions &amp; Answers</h2>
+    <p>Common questions about {{ settings.brand_name | default: store.name }}</p>
+    <div class="questions">
+      {% if settings.question_1 != blank and settings.answer_1 != blank %}
+        <div><h3>{{ settings.question_1 }}</h3><p>{{ settings.answer_1 }}</p></div>
+      {% endif %}
+      {% if settings.question_2 != blank and settings.answer_2 != blank %}
+        <div><h3>{{ settings.question_2 }}</h3><p>{{ settings.answer_2 }}</p></div>
+      {% endif %}
+      {% if settings.question_3 != blank and settings.answer_3 != blank %}
+        <div><h3>{{ settings.question_3 }}</h3><p>{{ settings.answer_3 }}</p></div>
+      {% endif %}
+      {% if settings.question_4 != blank and settings.answer_4 != blank %}
+        <div><h3>{{ settings.question_4 }}</h3><p>{{ settings.answer_4 }}</p></div>
+      {% endif %}
+    </div>
+    {% assign support_prefix = settings.support_url | slice: 0, 8 %}
+    {% assign discord_prefix = settings.discord_url | slice: 0, 8 %}
+    {% if support_prefix == 'https://' or store.supportEmail != blank or discord_prefix == 'https://' %}
+      <div class="contact">Didn’t find the answer you are looking for? {% render 'support-link', label: 'Contact our support' %}</div>
+    {% endif %}
+  </section>
+{% endif %}
