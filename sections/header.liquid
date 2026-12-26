@@ -2,12 +2,12 @@
   <div class="wrap top-inner">
     {% render 'brand' %}
     <nav aria-label="Main">
-      {% if store.termsOfService != blank %}<a class="btn outline-btn" href="/terms">Terms</a>{% endif %}
+      <a href="/#products">Products</a>
+      {% if settings.show_steps %}<a href="/#how">How it works</a>{% endif %}
+      {% if settings.show_faq %}<a href="/#faq">FAQ</a>{% endif %}
       {% assign review_prefix = settings.reviews_url | slice: 0, 8 %}
       {% if review_prefix == 'https://' %}
-        <a class="btn outline-btn" href="{{ settings.reviews_url }}" target="_blank" rel="noopener noreferrer">Reviews</a>
-      {% elsif settings.avg_rating != blank %}
-        <a class="btn outline-btn" href="/#reviews">Reviews</a>
+        <a href="{{ settings.reviews_url }}" target="_blank" rel="noopener noreferrer">Reviews</a>
       {% endif %}
     </nav>
     <div class="controls">
@@ -15,8 +15,8 @@
         {% render 'symbol', icon: 'cart' %}
         <nz-cart-counter class="cart-count"></nz-cart-counter>
       </button>
-      <a href="/orders" class="btn primary account" aria-label="Customer Login">
-        {% render 'symbol', icon: 'user' %}<span>Customer Login</span>
+      <a href="/orders" class="btn account" aria-label="My orders">
+        {% render 'symbol', icon: 'user' %}<span>My orders</span>
       </a>
     </div>
   </div>

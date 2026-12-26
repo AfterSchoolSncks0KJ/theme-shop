@@ -1,7 +1,7 @@
 {% layout 'default' %}
 
 <div class="product-page">
-  <a class="back" href="/#products">← {{ settings.catalog_heading | default: 'Our Products' }}</a>
+  <a class="back" href="/#products">← {{ settings.catalog_heading | default: 'Products' }}</a>
   <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
     {%- comment -%}
       Image gallery: scroll-snap strip + arrow nav, driven by the

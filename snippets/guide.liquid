@@ -3,8 +3,7 @@
 {% endif %}
 {% if settings.show_steps %}
   <section class="guide" id="how">
-    <h2>How does it work?</h2>
-    <p>Shopping made simple in three easy steps!</p>
+    <h2>How it works</h2>
     <ol>
       <li><span>1</span><h3>{{ settings.step_title_1 }}</h3><p>{{ settings.step_text_1 }}</p></li>
       <li><span>2</span><h3>{{ settings.step_title_2 }}</h3><p>{{ settings.step_text_2 }}</p></li>
@@ -14,20 +13,19 @@
 {% endif %}
 {% if settings.show_faq %}
   <section class="guide" id="faq">
-    <h2>Questions &amp; Answers</h2>
-    <p>Common questions about {{ settings.brand_name | default: store.name }}</p>
+    <h2>Frequently asked questions</h2>
     <div class="questions">
       {% if settings.question_1 != blank and settings.answer_1 != blank %}
-        <div><h3>{{ settings.question_1 }}</h3><p>{{ settings.answer_1 }}</p></div>
+        <details><summary>{{ settings.question_1 }}</summary><p>{{ settings.answer_1 }}</p></details>
       {% endif %}
       {% if settings.question_2 != blank and settings.answer_2 != blank %}
-        <div><h3>{{ settings.question_2 }}</h3><p>{{ settings.answer_2 }}</p></div>
+        <details><summary>{{ settings.question_2 }}</summary><p>{{ settings.answer_2 }}</p></details>
       {% endif %}
       {% if settings.question_3 != blank and settings.answer_3 != blank %}
-        <div><h3>{{ settings.question_3 }}</h3><p>{{ settings.answer_3 }}</p></div>
+        <details><summary>{{ settings.question_3 }}</summary><p>{{ settings.answer_3 }}</p></details>
       {% endif %}
       {% if settings.question_4 != blank and settings.answer_4 != blank %}
-        <div><h3>{{ settings.question_4 }}</h3><p>{{ settings.answer_4 }}</p></div>
+        <details><summary>{{ settings.question_4 }}</summary><p>{{ settings.answer_4 }}</p></details>
       {% endif %}
     </div>
     {% assign support_prefix = settings.support_url | slice: 0, 8 %}

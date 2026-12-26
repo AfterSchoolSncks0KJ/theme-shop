@@ -3,47 +3,50 @@
 {% plugin "categories.all" as categories %}
 {% assign selected_category_slug = categoryFilter.slug %}
 {% assign selected_category = null %}
-{% if selected_category_slug and categories %}
+{% if settings.show_category_filter and selected_category_slug and categories %}
   {% assign selected_category = categories | where: 'slug', selected_category_slug | first %}
 {% endif %}
 
-<section class="welcome" id="welcome">
+<section class="welcome{% if settings.banner %} custom-cover{% endif %}" id="welcome">
   {% if settings.banner %}
     <img class="cover" src="{{ settings.banner }}" fetchpriority="high" alt="">
   {% else %}
-    <picture>
-      <source media="(max-width: 800px)" srcset="{{ 'aura-small.svg' | asset_url }}">
-      <img class="cover" src="{{ 'aura-banner.svg' | asset_url }}" fetchpriority="high" alt="">
-    </picture>
+    <img class="cover" src="{{ 'aura-orbit.webp' | asset_url }}" width="1780" height="510" fetchpriority="high" alt="">
+    {% if settings.orbit_motion %}
+      <div class="starlight" aria-hidden="true"></div>
+    {% endif %}
   {% endif %}
-  <h1>
-    {% if settings.hero_heading != blank %}<span>{{ settings.hero_heading }}</span>{% endif %}
-    {{ settings.hero_text | default: settings.brand_name | default: store.name }}
-  </h1>
-  <a class="btn primary" href="#products">{% render 'symbol', icon: 'box' %}{{ settings.browse_label | default: 'Browse products!' }}</a>
+  <div class="intro">
+    {% if settings.hero_heading != blank %}<p class="eyebrow">{{ settings.hero_heading }}</p>{% endif %}
+    <h1>{{ settings.hero_text | default: settings.brand_name | default: store.name }}{% if settings.hero_text == blank %}<span aria-hidden="true">.</span>{% endif %}</h1>
+    {% if settings.orbit_caption != blank %}<p class="caption">{{ settings.orbit_caption }}</p>{% endif %}
+    <a class="btn primary" href="#products">{{ settings.browse_label | default: 'Explore products' }}{% render 'symbol', icon: 'right' %}</a>
+    {% assign review_prefix = settings.reviews_url | slice: 0, 8 %}
+    <div class="metrics" id="reviews">
+      {% if settings.avg_rating != blank %}
+        <div>
+          {% if review_prefix == 'https://' %}<a href="{{ settings.reviews_url }}" target="_blank" rel="noopener noreferrer">{% endif %}
+          {% render 'symbol', icon: 'star' %}<strong>{{ settings.avg_rating }}</strong> rating
+          {% if review_prefix == 'https://' %}</a>{% endif %}
+        </div>
+      {% endif %}
+      {% if settings.sold_count != blank %}<div><strong>{{ settings.sold_count }}</strong> products sold</div>{% endif %}
+      {% if settings.show_customer_count and store.customerCount > 0 %}<div><strong>{{ store.customerCount }}</strong> customers</div>{% endif %}
+    </div>
+  </div>
 </section>
-{% if settings.sold_count != blank or settings.avg_rating != blank or settings.show_customer_count %}
-  <div class="metrics" id="reviews">
-    {% if settings.sold_count != blank %}
-      <div><strong><i>{% render 'symbol', icon: 'cart' %}</i>{{ settings.sold_count }}</strong>Products sold</div>
-    {% endif %}
-    {% if settings.avg_rating != blank %}
-      <div><strong><i>{% render 'symbol', icon: 'star' %}</i>{{ settings.avg_rating }}</strong>Average rating</div>
-    {% endif %}
-    {% if settings.show_customer_count and store.customerCount > 0 %}
-      <div><strong><i>{% render 'symbol', icon: 'user' %}</i>{{ store.customerCount }}</strong>Customers</div>
+<section id="products" aria-labelledby="catalog-heading">
+  <div class="catalog-top">
+    <h2 id="catalog-heading">{{ settings.catalog_heading | default: 'Products' }}</h2>
+    {% if settings.show_category_filter and categories.size > 0 %}
+      <nav class="categories" aria-label="Product categories">
+        <a href="/#products"{% unless selected_category %} aria-current="page"{% endunless %}>All</a>
+        {% for category in categories %}
+          <a href="/?category={{ category.slug }}#products"{% if selected_category.slug == category.slug %} aria-current="page"{% endif %}>{{ category.name }}</a>
+        {% endfor %}
+      </nav>
     {% endif %}
   </div>
-{% endif %}
-<section id="products">
-  <h2>{{ settings.catalog_heading | default: 'Our Products' }}</h2>
-  {% if settings.show_category_filter and categories.size > 0 %}
-    <form method="get" action="/#products" class="filter">
-      <label class="sr-only" for="category">Category</label>
-      {% plugin_block "categories/category-dropdown@1", placeholder: "Select A Category", selected: selected_category_slug %}
-      <noscript><button type="submit" class="btn primary">Apply</button></noscript>
-    </form>
-  {% endif %}
 
   {%- comment -%}
     The catalog could not be read (a backend timeout or outage), so `products` is empty.
