@@ -7,8 +7,8 @@
     "pink",
     "digital"
   ],
-  "version": "1.1.0",
-  "changelog": "AURA Orbit layout, category navigation, accessible FAQ, variant styling and reduced motion.",
+  "version": "1.2.0",
+  "changelog": "AURA Orbit with single-column variant selection, checked rows and selected prices on the Buy now button.",
   "status": "published",
   "extends": "starter@1.5.7",
   "settings": [

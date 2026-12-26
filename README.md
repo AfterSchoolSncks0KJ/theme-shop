@@ -13,6 +13,12 @@ Unter **Settings → Theme → Theme settings** können bereits gespeicherte Wer
 - **Links** unterstützt Discord, Telegram, TikTok, Reviews und Support. Verwende vollständige HTTPS-Adressen. Die Links zu den Rechtstexten stehen im Fußbereich, sobald die Inhalte im Shop vorliegen.
 - **How it works** und **FAQ** lassen sich einzeln abschalten. Passe die Hinweise zu Lieferung, Zahlung und Rückgabe an. Ein leeres Frage- oder Antwortfeld blendet den jeweiligen Eintrag aus.
 
+## Variantenauswahl
+
+Auf der Produktseite hat jede in Novinzo angelegte Variante eine eigene Zeile mit Preis und Häkchen. Bei mehreren Produktoptionen stehen die verfügbaren Kombinationen direkt in dieser Liste. Der Preis im Kaufbutton folgt der Auswahl und enthält bei Abos den von Novinzo gelieferten Abrechnungszeitraum. Die Symbole richten sich nach dem Variantennamen. Unbekannte Typen erhalten ein Paketsymbol.
+
+Bestände, Warenkorb und Checkout bleiben mit Novinzo verbunden. Die Liste zeigt einen bestätigten Bestand der Auswahl im Kopfbereich und knappe oder vergriffene Varianten direkt in der jeweiligen Zeile. Prüfe bei einem manuellen Update auch die neuen Dateien `assets/orbit-selection.js` und `snippets/variant-symbol.liquid`.
+
 ## Lokaler Build
 
 Verwende Node.js ab Version 20 im Theme-Ordner. Bearbeite die Styles in `assets/input.css`. Der Build erzeugt `assets/theme.css`.
