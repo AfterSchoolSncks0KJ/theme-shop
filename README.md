@@ -19,6 +19,14 @@ Auf der Produktseite hat jede in Novinzo angelegte Variante eine eigene Zeile mi
 
 Bestände, Warenkorb und Checkout bleiben mit Novinzo verbunden. Die Liste zeigt einen bestätigten Bestand der Auswahl im Kopfbereich und knappe oder vergriffene Varianten direkt in der jeweiligen Zeile. Prüfe bei einem manuellen Update auch die neuen Dateien `assets/orbit-selection.js` und `snippets/variant-symbol.liquid`.
 
+## Warenkorb und Checkout
+
+Der dunkle Warenkorb und der helle Checkout verwenden das Orbit-Motiv und die eingestellte Akzentfarbe. Ein Klick auf das Logo oder „Back to shop“ führt zurück zum Shop. Das Checkout-Formular, die Warenkorbzeilen, die Zahlungsarten und die Preisberechnung kommen weiterhin von Novinzo. Das Theme erfasst keine zusätzlichen Kundendaten.
+
+Die Regeln in `assets/input.css` verwenden die [Gestaltungsmöglichkeiten der Novinzo-Storefront](https://documentation.novinzo.com/docs/storefront). Die hellen Formularflächen halten die dunklen Symbole lesbar. Das Banner steht in `templates/checkout.liquid`. Anmeldung, Bestellungen und Abos behalten ihr bisheriges Layout.
+
+Prüfe in der echten Shopvorschau auch den leeren und den gefüllten Warenkorb, das Ändern der Menge, den direkten Kauf, alle aktivierten Zahlungsarten, Pflichtfelder und Fehlermeldungen. Die lokale Vorschau bildet die gehosteten Elemente mit Beispieldaten nach.
+
 ## Lokaler Build
 
 Verwende Node.js ab Version 20 im Theme-Ordner. Bearbeite die Styles in `assets/input.css`. Der Build erzeugt `assets/theme.css`.

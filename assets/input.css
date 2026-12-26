@@ -536,3 +536,120 @@ body img[alt^="Powered by " i][alt$=" Novinzo" i] { display: none !important }
   .starlight { display: none }
   .primary:hover, .product-tile:is(:hover,:focus-visible), .product-tile:is(:hover,:focus-visible) img { transform: none }
 }
+
+/* Orbit purchase flow. Scope all hosted styles to the two Novinzo components.
+   Keep the drawer's positioning, scrolling, focus management and controls native. */
+nz-cart-drawer, nz-checkout-form {
+  --orbit-action: var(--color-price, #ff63ed);
+  --orbit-action-text: #200b1c;
+  --orbit-radius: 14px;
+  font-family: var(--font-sans);
+}
+@supports (color: contrast-color(red)) {
+  nz-cart-drawer, nz-checkout-form { --orbit-action-text: contrast-color(var(--orbit-action)) }
+}
+nz-cart-drawer [data-cart-part="backdrop"] {
+  background: #07040cd1; backdrop-filter: blur(7px);
+}
+nz-cart-drawer [data-cart-part="panel"] {
+  background: #13121b;
+  color: #faf8ff;
+  border: 1px solid #ffffff1a;
+  box-shadow: 0 16px 70px #08040e66;
+}
+nz-cart-drawer [data-cart-part="header"] {
+  background: linear-gradient(90deg, #130d20b0, transparent 78%), url("./aura-orbit.webp") 57% center / cover;
+  color: #fff; padding: 28px 22px; min-height: 106px; border-bottom: 1px solid #ffffff0f;
+}
+nz-cart-drawer [data-cart-part="title"] {
+  font-size: clamp(24px, 4vw, 30px); letter-spacing: -.045em; font-weight: 800; line-height: 1.18;
+  color: #fff; text-shadow: 0 1px 5px #09031180;
+}
+nz-cart-drawer [data-cart-close] {
+  flex-shrink: 0; min-height: 40px; min-width: 40px; border-radius: 50%;
+  color: #fff; background: #130b20cb; border: 1px solid #ffffff40;
+}
+nz-cart-drawer [data-cart-close]:hover { background: #30243c }
+nz-cart-drawer [data-cart-part="body"] { padding-inline: 20px; background: #13121b }
+nz-cart-drawer [data-cart-part="line"] {
+  padding: 14px; border: 1px solid #ffffff1c; border-radius: var(--orbit-radius);
+  background: #1c1926; color: #faf8ff; margin-block: 10px;
+}
+nz-cart-drawer [data-cart-part="line-image"] { border-radius: 10px; object-fit: cover }
+nz-cart-drawer [data-cart-part="line-title"] { font-weight: 750; color: #faf8ff; overflow-wrap: anywhere; letter-spacing: -.02em }
+nz-cart-drawer :is([data-cart-part="line-variant"],[data-line-unit-price],[data-cart-part="empty"]) { color: #c8c0d3 }
+nz-cart-drawer [data-cart-part="line-quantity"] button { border-radius: 8px; color: #f7f4ff }
+nz-cart-drawer [data-cart-part="line-quantity"] button:enabled:hover { background: #ffffff19 }
+nz-cart-drawer [data-line-total] { font-weight: 750; color: #fff; font-variant-numeric: tabular-nums }
+nz-cart-drawer [data-cart-part="footer"] {
+  border-top: 1px solid #ffffff1f; background: #17141f; padding: 20px;
+  padding-bottom: max(20px,env(safe-area-inset-bottom));
+}
+nz-cart-drawer [data-cart-part="totals"] { color: #faf8ff; font-variant-numeric: tabular-nums }
+nz-cart-drawer [data-nz-part="button"][data-variant="dark"] {
+  background: #252132; color: #faf8ff; border: 1px solid #ffffff24; border-radius: 12px;
+}
+nz-cart-drawer [data-nz-part="button"][data-variant="white"],
+nz-checkout-form [data-nz-part="button"][data-variant="primary"] {
+  color: var(--orbit-action-text); background-color: var(--orbit-action); border-color: transparent;
+  border-radius: 12px; font-weight: 800; min-height: 48px; letter-spacing: -.01em;
+}
+nz-cart-drawer [data-nz-part="button"][data-variant="white"]:enabled:hover,
+nz-checkout-form [data-nz-part="button"][data-variant="primary"]:enabled:hover {
+  background-color: color-mix(in srgb,var(--orbit-action),white 16%);
+}
+nz-cart-drawer :focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+
+/* The checkout shares a layout with login and orders. Only style this page. */
+html:has(.orbit-checkout-banner) {
+  --nz-page: #f6f3fa;
+  background: var(--nz-page); color: #211929; color-scheme: light;
+}
+.orbit-checkout-banner {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  width: min(100%,1080px); margin: 0 auto clamp(16px,2.2vw,28px);
+  border-radius: 20px; padding: 20px clamp(18px,3vw,40px); min-height: clamp(100px,13vw,148px);
+  background: #100917 url("./aura-orbit.webp") center 48% / cover;
+  color: #fcfaff; overflow-wrap: anywhere;
+}
+.orbit-checkout-banner .brand { max-width: 55%; text-shadow: 0 1px 4px #130719b3 }
+.orbit-checkout-banner .return-link {
+  display: inline-flex; gap: 8px; align-items: center; flex-shrink: 0; font-size: 14px; font-weight: 650;
+  min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid #ffffff4d;
+  background: #10091bd9; color: #fff;
+}
+.orbit-checkout-banner .return-link:hover { background: #312338 }
+.orbit-checkout-banner a:focus-visible { outline: 2px solid white; outline-offset: 3px }
+nz-checkout-form {
+  --nz-page: #f6f3fa;
+  --nz-surface: #fff;
+  --nz-field: #f6f4f9;
+  --nz-ink: #211929;
+  --nz-accent: var(--orbit-action);
+  --nz-on-accent: var(--orbit-action-text);
+  --nz-focus: color-mix(in srgb,var(--orbit-action) 57%,#370728);
+  --nz-roundness: 1;
+  color-scheme: light;
+}
+nz-checkout-form [data-nz-part="card"] {
+  border: 1px solid #e8e1ee; border-radius: 20px;
+  box-shadow: 0 8px 26px #39204609; background: var(--nz-surface);
+}
+nz-checkout-form [data-nz-part="heading"] { letter-spacing: -.035em; font-weight: 780 }
+nz-checkout-form :is([data-nz-part="field"],[data-nz-part="tile"],[data-nz-part="tabs"],[data-nz-part="button"]) { border-radius: 12px }
+nz-checkout-form [data-nz-part="tile"]:is(:has(input:checked),[aria-checked="true"]) {
+  background: color-mix(in srgb,var(--orbit-action) 7%,white);
+  border-color: var(--nz-focus);
+}
+@media (max-width: 520px) {
+  .orbit-checkout-banner { padding: 16px; gap: 8px; border-radius: 16px; min-height: 98px }
+  .orbit-checkout-banner .return-link { padding-inline: 10px; font-size: 12px; gap: 5px }
+  .orbit-checkout-banner .brand { font-size: 15px }
+  .orbit-checkout-banner .brand .wordmark { width: 82px }
+  nz-cart-drawer [data-cart-part="header"] { min-height: 90px; padding: 17px 15px }
+  nz-cart-drawer [data-cart-part="body"] { padding-inline: 12px }
+  nz-cart-drawer [data-cart-part="line"] { padding: 10px }
+  nz-cart-drawer [data-cart-part="footer"] { padding-inline: 14px }
+  nz-cart-drawer [data-cart-close] { min-width: 44px; min-height: 44px }
+  nz-checkout-form [data-nz-part="card"] { border-radius: 16px }
+}
