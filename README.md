@@ -21,9 +21,11 @@ Bestände, Warenkorb und Checkout bleiben mit Novinzo verbunden. Die Liste zeigt
 
 ## Warenkorb und Checkout
 
-Der dunkle Warenkorb und der helle Checkout verwenden das Orbit-Motiv und die eingestellte Akzentfarbe. Ein Klick auf das Logo oder „Back to shop“ führt zurück zum Shop. Das Checkout-Formular, die Warenkorbzeilen, die Zahlungsarten und die Preisberechnung kommen weiterhin von Novinzo. Das Theme erfasst keine zusätzlichen Kundendaten.
+Warenkorb und Checkout sind standardmäßig dunkel und verwenden das Orbit-Motiv sowie die eingestellte Akzentfarbe. Unter **Settings → Theme → Theme settings → Branding → Dunkler Checkout** kannst du für den Checkout wieder helle Flächen wählen. Der Warenkorb bleibt dabei dunkel. Ein Klick auf das Logo oder „Back to shop“ führt zurück zum Shop.
 
-Die Regeln in `assets/input.css` verwenden die [Gestaltungsmöglichkeiten der Novinzo-Storefront](https://documentation.novinzo.com/docs/storefront). Die hellen Formularflächen halten die dunklen Symbole lesbar. Das Banner steht in `templates/checkout.liquid`. Anmeldung, Bestellungen und Abos behalten ihr bisheriges Layout.
+Die Regeln in `assets/input.css` verwenden die [Gestaltungsmöglichkeiten der Novinzo-Storefront](https://documentation.novinzo.com/docs/storefront). Novinzo empfiehlt helle Flächen für die dunklen Symbole. Im dunklen Checkout liegen die Symbole der Zahlungsarten auf kleinen hellen Flächen. Eingebettete Formulare von Zahlungsanbietern können eigene Farben verwenden. Das Banner steht in `templates/checkout.liquid`. Anmeldung, Bestellungen und Abos behalten ihr bisheriges Layout.
+
+Novinzo verwaltet weiterhin das Checkout-Formular, die Warenkorbzeilen, die Zahlungsarten und die Preisberechnung. Das Theme erfasst keine zusätzlichen Kundendaten.
 
 Prüfe in der echten Shopvorschau auch den leeren und den gefüllten Warenkorb, das Ändern der Menge, den direkten Kauf, alle aktivierten Zahlungsarten, Pflichtfelder und Fehlermeldungen. Die lokale Vorschau bildet die gehosteten Elemente mit Beispieldaten nach.
 

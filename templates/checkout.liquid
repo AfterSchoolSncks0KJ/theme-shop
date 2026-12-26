@@ -6,6 +6,7 @@
 </header>
 
 <nz-checkout-form
+  {% if settings.dark_checkout %}class="orbit-dark"{% endif %}
   style="--color-price: {{ settings.accent_color }}"
   store-id="{{ store.id }}"
   currency="{{ store.currencyIsoCode }}"
