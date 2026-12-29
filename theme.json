@@ -7,8 +7,8 @@
     "pink",
     "digital"
   ],
-  "version": "1.4.0",
-  "changelog": "Dark AURA Orbit checkout, selectable light mode and matching cart drawer.",
+  "version": "1.4.1",
+  "changelog": "White background for embedded card details within the dark AURA Orbit checkout.",
   "status": "published",
   "extends": "starter@1.5.7",
   "settings": [

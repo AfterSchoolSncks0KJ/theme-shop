@@ -713,6 +713,23 @@ nz-checkout-form.orbit-dark [role="alert"] {
   color: var(--orbit-error); background-color: #301b29; border-color: #7d465b; border-radius: 9px;
 }
 
+/* The payment provider draws dark labels on a transparent surface.
+   Give only its innermost card a white backing, never the main checkout card.
+   Match the mount and frame too when the provider renders without a card. */
+nz-checkout-form.orbit-dark [data-nz-part="card"]:has(
+  .StripeElement, .__PrivateStripeElement, iframe[src^="https://js.stripe.com/"],
+  iframe[name^="__privateStripeFrame"], iframe[allow*="payment" i]
+):not(:has([data-nz-part="card"], [data-nz-part="tile"], input[type="email"], [data-nz-part="button"][data-variant="primary"])),
+nz-checkout-form.orbit-dark :is(.StripeElement, .__PrivateStripeElement, iframe[src^="https://js.stripe.com/"], iframe[name^="__privateStripeFrame"]) {
+  color-scheme: light;
+  --nz-surface: #fff;
+  --nz-field: #f7f7f7;
+  --nz-ink: #111113;
+  background-color: var(--nz-surface);
+  color: var(--nz-ink);
+  border-color: #e7e2ec;
+}
+
 /* Dark logos retain their colors on a small light backing. Leave product photos,
    native radios, focus rings and embedded payment providers untouched. */
 nz-checkout-form.orbit-dark [data-nz-part="tile"] :is(img,svg):not([role="radio"]),
